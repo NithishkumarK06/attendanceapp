@@ -1,0 +1,798 @@
+#:kivy 2.3.0
+#:import dp kivy.metrics.dp
+#:import icon kivy.uix.togglebutton
+#:import ScrollView kivy.uix.scrollview.ScrollView
+#:import GridLayout kivy.uix.gridlayout.GridLayout
+#:import TabbedPanel kivy.uix.tabbedpanel.TabbedPanel
+#:import TabbedPanelItem kivy.uix.tabbedpanel.TabbedPanelItem
+#:import ModalView kivy.uix.modalview.ModalView
+
+<Header@BoxLayout>:
+    orientation: 'horizontal'
+    size_hint_y: None
+    height: dp(50)
+    padding: dp(10)
+    spacing: dp(10)
+    background_color: 0.2, 0.6, 0.8, 1
+    canvas.before:
+        Color:
+            rgba: self.background_color
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    Image:
+        source: 'logo.jpg'
+        size_hint_x: None
+        width: dp(30)
+        allow_stretch: True
+        keep_ratio: True
+    Label:
+        text: "Attendance Portal"
+        font_size: '18sp'
+        halign: 'left'
+        valign: 'middle'
+        size_hint_x: 1
+
+<PasswordInput@BoxLayout>:
+    orientation: 'horizontal'
+    size_hint_y: None
+    height: dp(40)
+    spacing: dp(5)
+
+    TextInput:
+        id: password_field
+        hint_text: "Password"
+        multiline: False
+        password: True
+        write_tab: False
+    ToggleButton:
+        size_hint_x: None
+        width: dp(40)
+        text: ""
+        group: 'password_visibility'
+        background_normal: 'eye_off_icon.png'
+        background_down: 'eye_icon.png'
+        on_state: root.ids.password_field.password = self.state == 'normal'
+
+<MainScreen>:
+    name: "main"
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(20)
+        spacing: dp(15)
+
+        Header:
+            background_color: 0.1, 0.5, 0.8, 1
+            
+        Label:
+            text: "Select Role"
+            font_size: "22sp"
+            size_hint_y: None
+            height: dp(45)
+            halign: 'center'
+
+        GridLayout:
+            cols: 2
+            spacing: dp(15)
+            size_hint_y: None
+            height: dp(100)
+
+            Button:
+                text: "For Users"
+                font_size: "18sp"
+                on_release: root.show_popup("Users Role is handled by other person.")
+
+            Button:
+                text: "For Admin"
+                font_size: "18sp"
+                on_release: root.manager.current = "login"
+
+<LoginScreen>:
+    name: "login"
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(20)
+        spacing: dp(10)
+
+        Image:
+            source: 'logo.jpg'
+            size_hint_y: None
+            height: dp(150)
+            allow_stretch: True
+            keep_ratio: True
+            pos_hint: {'center_x': 0.5, 'top': 1}
+
+        Label:
+            text: "Admin Login"
+            font_size: "20sp"
+            size_hint_y: None
+            height: dp(40)
+            pos_hint: {'top': 0.9}
+
+        TextInput:
+            id: name_input
+            hint_text: "Name or Admin ID"
+            multiline: False
+            write_tab: False
+            size_hint_y: None
+            height: dp(35)
+
+        PasswordInput:
+            id: password_input_box
+            size_hint_y: None
+            height: dp(35)
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(30)
+            Label:
+                text: "[ref=forgot]Forgot Password?[/ref]"
+                markup: True
+                color: 0,0,1,1
+                on_ref_press: root.manager.current = "forgot"
+                font_size: '12sp'
+            Widget:
+
+        Button:
+            text: "Submit"
+            size_hint_y: None
+            height: dp(40)
+            font_size: '16sp'
+            on_release: root.do_login()
+
+        Button:
+            text: "Create Account"
+            size_hint_y: None
+            height: dp(40)
+            font_size: '16sp'
+            on_release: root.manager.current = "create_admin"
+
+<ForgotPasswordScreen>:
+    name: "forgot"
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(20)
+        spacing: dp(10)
+
+        Label:
+            text: "Forgot Password"
+            font_size: "22sp"
+            size_hint_y: None
+            height: dp(45)
+
+        Label:
+            text: "Enter Admin ID or Name"
+            size_hint_y: None
+            height: dp(25)
+            font_size: '14sp'
+
+        TextInput:
+            id: admin_id_input
+            multiline: False
+            write_tab: False
+            size_hint_y: None
+            height: dp(35)
+
+        BoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: None
+            height: dp(35)
+            spacing: dp(10)
+            TextInput:
+                id: otp_input
+                multiline: False
+                write_tab: False
+                size_hint_y: None
+                height: dp(30)
+                hint_text: "Enter OTP"
+                size_hint_x: 0.5
+            Button:
+                id: send_otp_btn
+                text: "Send OTP"
+                font_size: '16sp'
+                on_release: root.send_otp()
+                size_hint_x: 0.5
+
+        Label:
+            text: "New Password"
+            size_hint_y: None
+            height: dp(25)
+            font_size: '14sp'
+
+        PasswordInput:
+            id: new_password_input_box
+            size_hint_y: None
+            height: dp(35)
+
+        Button:
+            id: submit_btn
+            text: "Submit"
+            size_hint_y: None
+            height: dp(40)
+            font_size: '16sp'
+            on_release: root.change_password()
+
+        Button:
+            text: "Back"
+            size_hint_y: None
+            height: dp(40)
+            font_size: '16sp'
+            on_release: root.manager.current = "login"
+
+<CreateAdminScreen>:
+    name: "create_admin"
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(20)
+        spacing: dp(10)
+
+        Label:
+            text: "Create Admin Account"
+            font_size: "22sp"
+            size_hint_y: None
+            height: dp(45)
+
+        ScrollView:
+            size_hint_y: 1
+            GridLayout:
+                cols: 1
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: dp(8)
+                padding: dp(5)
+
+                Label:
+                    text: "Admin ID (Permanent)"
+                    size_hint_y: None
+                    height: dp(25)
+                    font_size: '14sp'
+                TextInput:
+                    id: admin_id_input
+                    multiline: False
+                    write_tab: False
+                    size_hint_y: None
+                    height: dp(30)
+
+                Label:
+                    text: "Admin Name"
+                    size_hint_y: None
+                    height: dp(25)
+                    font_size: '14sp'
+                TextInput:
+                    id: name_input
+                    multiline: False
+                    write_tab: False
+                    size_hint_y: None
+                    height: dp(30)
+
+                Label:
+                    text: "Admin Phone Number"
+                    size_hint_y: None
+                    height: dp(25)
+                    font_size: '14sp'
+                TextInput:
+                    id: phone_input
+                    multiline: False
+                    write_tab: False
+                    size_hint_y: None
+                    height: dp(30)
+
+                Label:
+                    text: "Admin Email ID"
+                    size_hint_y: None
+                    height: dp(25)
+                    font_size: '14sp'
+                TextInput:
+                    id: email_input
+                    multiline: False
+                    write_tab: False
+                    size_hint_y: None
+                    height: dp(30)
+
+                Label:
+                    text: "Password"
+                    size_hint_y: None
+                    height: dp(25)
+                    font_size: '14sp'
+                PasswordInput:
+                    id: password_input_box
+                    size_hint_y: None
+                    height: dp(30)
+
+                Label:
+                    text: "Enter OTP"
+                    size_hint_y: None
+                    height: dp(25)
+                    font_size: '14sp'
+                TextInput:
+                    id: otp_input
+                    multiline: False
+                    write_tab: False
+                    size_hint_y: None
+                    height: dp(30)
+                    hint_text: "Enter OTP"
+
+                Button:
+                    id: send_otp_btn
+                    text: "Send OTP"
+                    font_size: '16sp'
+                    on_release: root.send_otp_to_phone()
+                    size_hint_y: None
+                    height: dp(35)
+                
+                Button:
+                    id: resend_otp_btn_below
+                    text: "Resend OTP"
+                    font_size: '16sp'
+                    on_release: root.resend_otp()
+                    size_hint_y: None
+                    height: dp(35)
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(40)
+            spacing: dp(10)
+            Button:
+                text: "Back"
+                font_size: '16sp'
+                on_release: root.manager.current = "login"
+            Button:
+                text: "Submit"
+                font_size: '16sp'
+                on_release: root.submit_admin()
+
+
+<AdminDashboardScreen>:
+    name: "dashboard"
+    BoxLayout:
+        orientation: 'vertical'
+
+        BoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: None
+            height: dp(50)
+            padding: dp(10)
+            spacing: dp(10)
+            background_color: 0.1, 0.5, 0.8, 1
+            canvas.before:
+                Color:
+                    rgba: self.background_color
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+            Image:
+                source: 'logo.jpg'
+                size_hint_x: None
+                width: dp(30)
+                allow_stretch: True
+                keep_ratio: True
+
+            Label:
+                text: "Admin Dashboard"
+                font_size: '18sp'
+                halign: 'left'
+                valign: 'middle'
+
+            Button:
+                text: "Emp Details"
+                font_size: '14sp'
+                size_hint_x: None
+                width: dp(90)
+                on_release: root.show_employee_details()
+
+            Button:
+                text: "Profile"
+                font_size: '14sp'
+                size_hint_x: None
+                width: dp(70)
+                on_release: root.show_profile_details()
+
+            Button:
+                size_hint_x: None
+                width: dp(35)
+                background_normal: 'icon_msg.png'
+                background_down: 'icon_msg.png'
+                on_release: root.show_messages_popup()
+
+            Button:
+                text: "Logout"
+                font_size: '14sp'
+                size_hint_x: None
+                width: dp(70)
+                on_release: root.logout()
+
+        TabbedPanel:
+            id: tab_panel
+            do_default_tab: False
+            tab_pos: "top_mid"
+
+            TabbedPanelItem:
+                text: "Attendance"
+                BoxLayout:
+                    orientation: "vertical"
+                    padding: dp(10)
+                    spacing: dp(8)
+
+                    GridLayout:
+                        cols: 2
+                        spacing: dp(8)
+                        size_hint_y: None
+                        height: dp(60)
+                        TextInput:
+                            id: filter_date
+                            hint_text: "Date (YYYY-MM-DD)"
+                            font_size: '14sp'
+                        TextInput:
+                            id: filter_emp_id
+                            hint_text: "Emp ID"
+                            font_size: '14sp'
+                        TextInput:
+                            id: filter_project
+                            hint_text: "Project"
+                            font_size: '14sp'
+                        TextInput:
+                            id: filter_mill
+                            hint_text: "Mill Name"
+                            font_size: '14sp'
+
+                    Button:
+                        text: "Apply Filters"
+                        size_hint_y: None
+                        height: dp(35)
+                        font_size: '16sp'
+                        on_release: root.apply_attendance_filters()
+
+                    ScrollView:
+                        GridLayout:
+                            id: attendance_list
+                            cols: 1
+                            size_hint_y: None
+                            height: self.minimum_height
+                            spacing: dp(5)
+
+                    Button:
+                        text: "Refresh"
+                        size_hint_y: None
+                        height: dp(35)
+                        font_size: '16sp'
+                        on_release: root.load_attendance()
+
+            TabbedPanelItem:
+                text: "Allowances"
+                BoxLayout:
+                    orientation: "vertical"
+                    padding: dp(10)
+                    spacing: dp(8)
+
+                    BoxLayout:
+                        size_hint_y: None
+                        height: dp(40)
+                        spacing: dp(8)
+                        TextInput:
+                            id: filter_allowance_name
+                            hint_text: "Filter by Name"
+                            font_size: '14sp'
+                        TextInput:
+                            id: filter_allowance_empid
+                            hint_text: "Filter by Emp ID"
+                            font_size: '14sp'
+                    BoxLayout:
+                        size_hint_y: None
+                        height: dp(35)
+                        spacing: dp(8)
+                        Button:
+                            text: "Apply Filter"
+                            font_size: '16sp'
+                            on_release: root.filter_allowances()
+                        Button:
+                            text: "Show Requests"
+                            font_size: '16sp'
+                            on_release: root.show_requests_popup()
+
+                    ScrollView:
+                        GridLayout:
+                            id: allowance_list
+                            cols: 1
+                            size_hint_y: None
+                            height: self.minimum_height
+                            spacing: dp(5)
+
+                    Button:
+                        text: "Refresh"
+                        size_hint_y: None
+                        height: dp(35)
+                        font_size: '16sp'
+                        on_release: root.load_allowances()
+
+            TabbedPanelItem:
+                text: "Messages"
+                BoxLayout:
+                    orientation: "vertical"
+                    padding: dp(10)
+                    spacing: dp(8)
+
+                    ScrollView:
+                        GridLayout:
+                            id: message_list
+                            cols: 1
+                            size_hint_y: None
+                            height: self.minimum_height
+                            spacing: dp(5)
+
+                    Button:
+                        text: "Refresh"
+                        size_hint_y: None
+                        height: dp(35)
+                        font_size: '16sp'
+                        on_release: root.load_messages()
+
+                    BoxLayout:
+                        size_hint_y: None
+                        height: dp(40)
+                        TextInput:
+                            id: msg_input
+                            multiline: False
+                            hint_text: "Enter message"
+                            font_size: '14sp'
+                        Button:
+                            text: "Send"
+                            font_size: '16sp'
+                            size_hint_x: None
+                            width: dp(70)
+                            on_release: root.send_message()
+
+            TabbedPanelItem:
+                text: "Mills"
+                BoxLayout:
+                    orientation: "vertical"
+                    padding: dp(10)
+                    spacing: dp(8)
+
+                    ScrollView:
+                        GridLayout:
+                            id: mill_list
+                            cols: 1
+                            size_hint_y: None
+                            height: self.minimum_height
+                            spacing: dp(5)
+
+                    BoxLayout:
+                        size_hint_y: None
+                        height: dp(35)
+                        Button:
+                            text: "Refresh"
+                            font_size: '16sp'
+                            on_release: root.load_mills()
+
+                    GridLayout:
+                        cols: 1
+                        size_hint_y: None
+                        height: dp(130)
+                        spacing: dp(8)
+                        TextInput:
+                            id: mill_name_input
+                            hint_text: "Mill Name"
+                            font_size: '14sp'
+                        TextInput:
+                            id: mill_address_input
+                            hint_text: "Mill Address"
+                            font_size: '14sp'
+                        Button:
+                            text: "Add Mill"
+                            font_size: '16sp'
+                            on_release: root.add_mill()
+
+            TabbedPanelItem:
+                text: "Projects"
+                BoxLayout:
+                    orientation: "vertical"
+                    padding: dp(10)
+                    spacing: dp(8)
+
+                    ScrollView:
+                        GridLayout:
+                            id: project_list
+                            cols: 1
+                            size_hint_y: None
+                            height: self.minimum_height
+                            spacing: dp(5)
+
+                    BoxLayout:
+                        size_hint_y: None
+                        height: dp(35)
+                        Button:
+                            text: "Refresh"
+                            font_size: '16sp'
+                            on_release: root.load_projects()
+
+                    GridLayout:
+                        cols: 1
+                        size_hint_y: None
+                        height: dp(150)
+                        spacing: dp(8)
+                        TextInput:
+                            id: project_name_input
+                            hint_text: "Project Name"
+                            font_size: '14sp'
+                        TextInput:
+                            id: project_description_input
+                            hint_text: "Project Description"
+                            font_size: '14sp'
+                        Button:
+                            text: "Add Project"
+                            font_size: '16sp'
+                            on_release: root.add_project()
+            TabbedPanelItem:
+                text: 'Reset Check-In'
+                BoxLayout:
+                    orientation: 'vertical'
+                    padding: dp(10)
+                    spacing: dp(10)
+
+                    Label:
+                        text: 'Reset User Check-In'
+                        font_size: '20sp'
+                        size_hint_y: None
+                        height: dp(40)
+                    
+                    TextInput:
+                        id: reset_emp_id_input
+                        hint_text: 'Enter User Name or Emp ID'
+                        size_hint_y: None
+                        height: dp(44)
+                    
+                    TextInput:
+                        id: reset_date_input
+                        hint_text: 'Enter Date (YYYY-MM-DD)'
+                        size_hint_y: None
+                        height: dp(44)
+                    
+                    Button:
+                        text: 'Reset Check-In'
+                        size_hint_y: None
+                        height: dp(48)
+                        background_color: 0.9, 0.2, 0.2, 1
+                        on_release: root.reset_user_checkin()
+                    
+                    Label:
+                        id: reset_status
+                        text: ''
+                        size_hint_y: None
+                        height: dp(40)
+                        text_size: self.size
+                        halign: 'center'
+                        valign: 'middle'
+<CreateUserPopup@ModalView>:
+    size_hint: (0.9, 0.9)
+    auto_dismiss: False
+
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(10)
+        spacing: dp(10)
+
+        Label:
+            text: "Create New User"
+            font_size: '20sp'
+            size_hint_y: None
+            height: dp(40)
+
+        ScrollView:
+            GridLayout:
+                cols: 1
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: dp(10)
+                padding: dp(5)
+                
+                Label:
+                    text: "Employee ID"
+                    size_hint_y: None
+                    height: dp(25)
+                    halign: 'left'
+                    valign: 'middle'
+                    text_size: self.size
+                TextInput:
+                    id: emp_id_input
+                    multiline: False
+                    size_hint_y: None
+                    height: dp(40)
+                
+                Label:
+                    text: "User Name"
+                    size_hint_y: None
+                    height: dp(25)
+                    halign: 'left'
+                    valign: 'middle'
+                    text_size: self.size
+                TextInput:
+                    id: user_name_input
+                    multiline: False
+                    size_hint_y: None
+                    height: dp(40)
+
+                Label:
+                    text: "User Phone Number"
+                    size_hint_y: None
+                    height: dp(25)
+                    halign: 'left'
+                    valign: 'middle'
+                    text_size: self.size
+                TextInput:
+                    id: user_phone_input
+                    multiline: False
+                    size_hint_y: None
+                    height: dp(40)
+
+                Label:
+                    text: "User Mail ID"
+                    size_hint_y: None
+                    height: dp(25)
+                    halign: 'left'
+                    valign: 'middle'
+                    text_size: self.size
+                TextInput:
+                    id: user_email_input
+                    multiline: False
+                    size_hint_y: None
+                    height: dp(40)
+
+                Label:
+                    text: "User Password"
+                    size_hint_y: None
+                    height: dp(25)
+                    halign: 'left'
+                    valign: 'middle'
+                    text_size: self.size
+                TextInput:
+                    id: user_password_input
+                    multiline: False
+                    password: True
+                    size_hint_y: None
+                    height: dp(40)
+
+                Label:
+                    text: "User Address (Optional)"
+                    size_hint_y: None
+                    height: dp(25)
+                    halign: 'left'
+                    valign: 'middle'
+                    text_size: self.size
+                TextInput:
+                    id: user_address_input
+                    multiline: False
+                    size_hint_y: None
+                    height: dp(40)
+
+                Label:
+                    text: "User Blood Group (Optional)"
+                    size_hint_y: None
+                    height: dp(25)
+                    halign: 'left'
+                    valign: 'middle'
+                    text_size: self.size
+                TextInput:
+                    id: user_blood_input
+                    multiline: False
+                    size_hint_y: None
+                    height: dp(40)
+        
+        BoxLayout:
+            size_hint_y: None
+            height: dp(40)
+            spacing: dp(10)
+            Button:
+                text: "Create User"
+                on_release: app.root.get_screen('dashboard').create_user(emp_id_input.text, user_name_input.text, user_phone_input.text, user_email_input.text, user_password_input.text, user_address_input.text, user_blood_input.text, root)
+            Button:
+                text: "Cancel"
+                on_release: root.dismiss()
+
+ScreenManager:
+    MainScreen:
+    LoginScreen:
+    ForgotPasswordScreen:
+    CreateAdminScreen:
+    AdminDashboardScreen:
+    

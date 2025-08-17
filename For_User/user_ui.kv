@@ -1,0 +1,489 @@
+#:kivy 2.3.0
+#:import os os
+#:import dp kivy.metrics.dp
+
+<SmallLabel@Label>:
+    font_size: '14sp'
+    size_hint_y: None
+    height: self.texture_size[1] + dp(8)
+
+<TitleLabel@Label>:
+    font_size: '20sp'
+    size_hint_y: None
+    height: self.texture_size[1] + dp(10)
+
+ScreenManager:
+    MainMenu:
+    UserLogin:
+    ForgotPassword:
+    OTPVerify:
+    ResetPassword:
+    Dashboard:
+    CheckInScreen:
+    CheckOutScreen:
+    DetailsScreen:
+    EmergencyScreen:
+    AllowanceScreen:
+    ProfileScreen:
+
+
+<MainMenu>:
+    name: 'mainmenu'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(18)
+        spacing: dp(12)
+        Widget:
+        BoxLayout:
+            size_hint_y: None
+            height: dp(220)
+            padding: dp(12)
+            spacing: dp(12)
+            canvas.before:
+                Color:
+                    rgba: 1,1,1,1
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [12,]
+            BoxLayout:
+                orientation: 'vertical'
+                padding: dp(12)
+                spacing: dp(8)
+                TitleLabel:
+                    text: "Welcome"
+                    color: 0.06,0.06,0.06,1
+                SmallLabel:
+                    text: "Choose your role to continue"
+                    color: 0.2,0.2,0.2,1
+                BoxLayout:
+                    spacing: dp(8)
+                    Button:
+                        text: "For Admin"
+                        on_release: app.open_admin()
+                    Button:
+                        text: "For User"
+                        on_release: root.manager.current='login'
+        Widget:
+
+<UserLogin>:
+    name: 'login'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(12)
+        spacing: dp(8)
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(56)
+            padding: dp(6)
+            spacing: dp(6)
+            Image:
+                source: 'logo.jpg' if os.path.exists('logo.jpg') else ''
+                size_hint_x: None
+                width: dp(56)
+            TitleLabel:
+                text: "User Login"
+            BoxLayout:
+                size_hint_x: None
+                width: dp(120)
+                Button:
+                    text: ''
+                    on_release: root.open_messages()
+                    Image:
+                        source: 'icon_msg.png' if os.path.exists('icon_msg.png') else ''
+
+        Widget:
+        BoxLayout:
+            size_hint_y: None
+            height: dp(380)
+            padding: dp(12)
+            orientation: 'vertical'
+            spacing: dp(10)
+            canvas.before:
+                Color:
+                    rgba: 1,1,1,1
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [10,]
+            Image:
+                source: 'logo.jpg' if os.path.exists('logo.jpg') else ''
+                size_hint_y: None
+                height: dp(90)
+                allow_stretch: True
+                keep_ratio: True
+            TitleLabel:
+                text: "Login to your account"
+                color: 0.06,0.06,0.06,1
+            TextInput:
+                id: ident
+                hint_text: "Emp ID or Name"
+                multiline: False
+                size_hint_y: None
+                height: dp(44)
+            BoxLayout:
+                size_hint_y: None
+                height: dp(44)
+                spacing: dp(6)
+                TextInput:
+                    id: password
+                    hint_text: "Password"
+                    password: True
+                    multiline: False
+                    size_hint_y: None
+                    height: dp(44)
+                Button:
+                    id: eye_btn
+                    text: '👁'
+                    size_hint_x: None
+                    width: dp(48)
+                    on_release: root.toggle_eye()
+            Button:
+                text: "Login"
+                size_hint_y: None
+                height: dp(44)
+                on_release: root.do_login()
+            Button:
+                text: "Forgot Password?"
+                size_hint_y: None
+                height: dp(36)
+                background_normal: ''
+                background_color: 0,0,0,0
+                color: 0.15,0.45,0.95,1
+                on_release: root.manager.current='forgot'
+            Label:
+                id: login_status
+                text: ''
+                size_hint_y: None
+                height: dp(30)
+        Widget:
+
+<ForgotPassword>:
+    name: 'forgot'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(12)
+        spacing: dp(8)
+        TitleLabel:
+            text: 'Forgot Password'
+        TextInput:
+            id: fp_ident
+            hint_text: 'Enter Emp ID or Name'
+            multiline: False
+        Button:
+            text: 'Send OTP to Admin (simulated)'
+            on_release: root.send_otp()
+        Label:
+            id: fp_status
+            text: ''
+        Button:
+            text: 'Enter OTP'
+            on_release: root.manager.current='otp'
+
+<OTPVerify>:
+    name: 'otp'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(12)
+        spacing: dp(8)
+        TitleLabel:
+            text: 'OTP Verification'
+        TextInput:
+            id: otp_in
+            hint_text: 'Enter OTP'
+            multiline: False
+        Button:
+            text: 'Verify OTP'
+            on_release: root.verify_otp()
+        Label:
+            id: otp_status
+            text: ''
+
+<ResetPassword>:
+    name: 'reset'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(12)
+        spacing: dp(8)
+        TitleLabel:
+            text: 'Reset Password'
+        TextInput:
+            id: rp_ident
+            hint_text: 'Emp ID or Name (auto-filled)'
+            multiline: False
+        TextInput:
+            id: new_password
+            hint_text: 'New Password'
+            password: True
+            multiline: False
+        Button:
+            text: 'Update Password'
+            on_release: root.update_password()
+        Label:
+            id: reset_status
+            text: ''
+
+<Dashboard>:
+    name: 'dashboard'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(8)
+        spacing: dp(6)
+        BoxLayout:
+            size_hint_y: None
+            height: dp(56)
+            padding: dp(6)
+            Image:
+                source: 'logo.jpg' if os.path.exists('logo.jpg') else ''
+                size_hint_x: None
+                width: dp(56)
+            TitleLabel:
+                text: "User Dashboard"
+            BoxLayout:
+                size_hint_x: None
+                width: dp(220)
+                spacing: dp(6)
+                Button:
+                    text: 'Profile'
+                    on_release: root.open_profile()
+                Button:
+                    id: message_button  # Add an ID here
+                    text: 'Messages'
+                    background_color: 0.1, 0.5, 0.8, 1  # Set a default color
+                    on_release: root.open_messages()
+                Button:
+                    text: 'Logout'
+                    on_release: root.do_logout()
+        GridLayout:
+            cols: 2
+            padding: dp(12)
+            spacing: dp(10)
+            Button:
+                text: 'Check In'
+                on_release: root.manager.current='checkin'
+            Button:
+                text: 'Check Out'
+                on_release: root.manager.current='checkout'
+            Button:
+                text: 'Show Details'
+                on_release: root.manager.current='details'
+            Button:
+                text: 'Emergency'
+                on_release: root.manager.current='emergency'
+            Button:
+                text: 'Allowance Request'
+                on_release: root.manager.current='allowance'
+
+<CheckInScreen>:
+    name: 'checkin'
+    mill_names: []
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(10)
+        spacing: dp(8)
+        TitleLabel:
+            text: 'Check In'
+        Spinner:
+            id: mill_spinner
+            text: 'Select Mill'
+            values: root.mill_names
+            size_hint_y: None
+            height: dp(44)
+            on_text: root.on_mill_select(self.text)
+        TextInput:
+            id: mill_address
+            hint_text: 'Mill Address'
+            readonly: True
+            size_hint_y: None
+            height: dp(44)
+        Spinner:
+            id: project_spinner
+            text: 'Select Project'
+            values: root.project_names
+            size_hint_y: None
+            height: dp(44)
+        
+        Button:
+            text: 'Get Location'
+            on_release: root.get_location()
+        Label:
+            id: loc_status
+            text: ''
+        BoxLayout:
+            size_hint_y: None
+            height: dp(220)
+            spacing: dp(6)
+            Image:
+                id: cam_preview
+                source: ''
+            BoxLayout:
+                orientation: 'vertical'
+                Button:
+                    text: 'Start Camera'
+                    on_release: root.start_camera()
+                Button:
+                    text: 'Capture Photo'
+                    on_release: root.capture_photo()
+                Button:
+                    text: 'Stop Camera'
+                    on_release: root.stop_camera()
+        Button:
+            text: 'Check In'
+            on_release: root.do_checkin()
+        Button:
+            text: 'Back'
+            on_release: root.manager.current='dashboard'
+
+<CheckOutScreen>:
+    name: 'checkout'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(10)
+        spacing: dp(8)
+        TitleLabel:
+            text: 'Check Out'
+        Label:
+            id: checkout_info
+            text: ''
+        TextInput:
+            id: work_summary
+            hint_text: 'Work summary'
+            size_hint_y: None
+            height: dp(120)
+        Button:
+            text: 'Check Out (Requires 8 hours since check-in)'
+            on_release: root.do_checkout()
+        Button:
+            text: 'Back'
+            on_release: root.manager.current='dashboard'
+
+<DetailsScreen>:
+    name: 'details'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(10)
+        spacing: dp(8)
+        TitleLabel:
+            text: 'Attendance Details'
+        BoxLayout:
+            size_hint_y: None
+            height: dp(44)
+            spacing: dp(6)
+            TextInput:
+                id: filter_date
+                hint_text: 'YYYY-MM-DD (start or leave blank)'
+            TextInput:
+                id: filter_mill
+                hint_text: 'Mill name (leave blank for all)'
+            Button:
+                text: 'Filter'
+                on_release: root.load_details()
+        ScrollView:
+            GridLayout:
+                id: details_box
+                cols: 1
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: dp(8)
+        Button:
+            text: 'Back'
+            on_release: root.manager.current='dashboard'
+
+<EmergencyScreen>:
+    name: 'emergency'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(10)
+        spacing: dp(8)
+        TitleLabel:
+            text: 'Emergency Check-In'
+        TextInput:
+            id: em_mill
+            hint_text: 'Mill Name (type)'
+            multiline: False
+        TextInput:
+            id: em_time
+            hint_text: 'Time (auto)'
+            multiline: False
+        Button:
+            text: 'Get Location'
+            on_release: root.get_location()
+        Button:
+            text: 'Check In (Emergency)'
+            on_release: root.do_emergency()
+        Button:
+            text: 'Back'
+            on_release: root.manager.current='dashboard'
+
+<AllowanceScreen>:
+    name: 'allowance'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(10)
+        spacing: dp(8)
+        TitleLabel:
+            text: 'Allowance Request'
+    
+        # Date picker
+        DatePicker:
+            id: req_date
+            hint_text: 'Date'
+            size_hint_y: None
+            height: dp(40)
+        
+        # --- ADDED THIS WIDGET FOR THE AMOUNT ---
+        TextInput:
+            id: req_amount
+            hint_text: 'Amount'
+            size_hint_y: None
+            height: dp(40)
+            input_type: 'number'
+        
+        # Description
+        TextInput:
+            id: req_desc
+            hint_text: 'Description'
+            size_hint_y: None
+            height: dp(120)
+        
+        Button:
+            text: 'Attach File (optional)'
+            on_release: root.attach_file()
+        
+        Button:
+            text: 'Submit Request'
+            on_release: root.submit_request()
+        
+        Button:
+            text: 'Back'
+            on_release: root.manager.current='dashboard'
+
+<ProfileScreen>:
+    name: 'profile'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(10)
+        spacing: dp(8)
+        TitleLabel:
+            text: 'Profile'
+        SmallLabel:
+            id: p_emp
+            text: ''
+        SmallLabel:
+            id: p_name
+            text: ''
+        SmallLabel:
+            id: p_phone
+            text: ''
+        TextInput:
+            id: p_new_pass
+            hint_text: 'New Password'
+            password: True
+            multiline: False
+        Button:
+            text: 'Update Password'
+            on_release: root.update_password()
+        Button:
+            text: 'Back'
+            on_release: root.manager.current='dashboard'
